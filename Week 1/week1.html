@@ -1,22 +1,175 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Campus Notices</title>
+    <title>Campus Notices| Aringay National High School</title>
 </head>
 <body>
+
+    <!-- HEADER -->
     <header>
-    <h1>Campus Notices</h1>
+        <h1>Campus Notices</h1>
+        <p>ARINGAY NATIONAL HIGH SCHOOL | ANHS</p>
+        <p>News, Updates, and Announcements</p>
+
+        <!-- NAVIGATION -->
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#notices">Latest News</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#deadlines">School Calendar</a></li>
+                <li><a href="#submit">Submit an Announcement</a></li>
+            </ul>
+        </nav>
     </header>
+
+    <!-- MAIN CONTENT -->
     <main>
-    <article class="notice">
-        <h2>Library hours extended</h2>
-        <p>The library stays open until 9 PM during midterm week.</p>
-    </article>
+            <article class="notice">
+                <h3>End of Classes for School Year 2026–2027</h3>
+
+                <p class="meta">
+                    <time datetime="2026-11-27">27 November 2026</time>
+                    · <span class="tag">School Announcement</span>
+                </p>
+
+                <p>
+                    The scheduled end of classes for School
+                    Year 2026–2027 at Aringay National High
+                    School is April 8, 2027. Students are
+                    reminded to complete their academic
+                    requirements and activities before the
+                    end of the school year.
+                </p>
+            </article>
+
+        </section>
+
+        <!-- ANNOUNCEMENT CATEGORIES -->
+        <section id="categories">
+            <h2>Bulletin Categories</h2>
+
+            <p>
+                Explore the different types of school
+                announcements and updates.
+            </p>
+
+            <ul>
+                <li>Academic Updates</li>
+                <li>School Announcements</li>
+                <li>Events and Activities</li>
+                <li>Student Achievements</li>
+                <li>Community News</li>
+            </ul>
+        </section>
+
+        <!-- SCHOOL CALENDAR -->
+        <section id="deadlines">
+            <h2>School Calendar and Important Dates</h2>
+
+            <table>
+                <caption>Academic Calendar 2026–2027</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">School Activity</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Enrollment Period</td>
+                        <td>June 1–5, 2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Opening of Classes</td>
+                        <td>June 8, 2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>End of Classes</td>
+                        <td>April 8, 2027</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- NOTICE SUBMISSION FORM -->
+        <section id="submit">
+            <h2>Submit an Announcement</h2>
+
+            <p>
+                Have an important school announcement or activity
+                to share? Fill out the form below for submission
+                to the Campus Bulletin.
+            </p>
+
+            <form action="#" method="post">
+
+                <p>
+                    <label for="title">Announcement Title</label><br>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        required
+                        maxlength="100">
+                </p>
+
+                <p>
+                    <label for="category">Announcement Category</label><br>
+                    <select id="category" name="category">
+                        <option value="academic">Academic</option>
+                        <option value="announcement">School Announcement</option>
+                        <option value="event">Events and Activities</option>
+                        <option value="achievement">Student Achievement</option>
+                        <option value="community">Community News</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="date">Announcement Date</label><br>
+                    <input
+                        type="date"
+                        id="date"
+                        name="date">
+                </p>
+
+                <p>
+                    <label for="message">Announcement Details</label><br>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="4"
+                        required></textarea>
+                </p>
+
+                <p>
+                    <label for="email">Your Email Address</label><br>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required>
+                </p>
+
+                <button type="submit">Submit Announcement</button>
+
+            </form>
+        </section>
+
     </main>
+
+    <!-- FOOTER -->
     <footer>
-    <p>College of Computer Science, DMMMSU-SLUC</p>
+        <p>Aringay National High School | ANHS</p>
+        <p>Campus Bulletin - News, Updates, and Announcements</p>
+        <p>School Year 2026–2027</p>
     </footer>
+
 </body>
 </html>
