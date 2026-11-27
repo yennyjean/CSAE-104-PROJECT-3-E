@@ -1,50 +1,171 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DMMMSU Campus Notices</title>
+    <title>Campus Notice | Aringay National High School</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div class="container">
 
+    <!-- HEADER -->
     <header class="header">
-        <img src="LOGO.png" class="logo" alt="DMMMSU Logo">
-        <h1>Don Mariano Marcos Memorial State University</h1>
+        <img src="logo.jpg" class="logo" alt="Aringay National High School Logo">
+
+        <div class="header-text">
+            <h1>CAMPUS NOTICE</h1>
+            <h2>ARINGAY NATIONAL HIGH SCHOOL | ANHS</h2>
+            <p>NEWS • UPDATES • ANNOUNCEMENTS</p>
+        </div>
     </header>
 
-    <nav class="navbar">
+    <!-- NAVIGATION -->
+    <nav class="navbar" aria-label="Main navigation">
         <a href="index.html">HOME</a>
-        <a href="#">ABOUT</a>
-        <a href="#">CONTACT US</a>
+        <a href="#about">ABOUT</a>
+        <a href="#notices">LATEST NEWS</a>
+        <a href="#submit">CONTACT US</a>
     </nav>
 
-    <main class="content">
-        <h2>CAMPUS NOTICE</h2>
+    <!-- MAIN CONTENT -->
+    <main class="content" id="notices">
 
+        <h2>WELCOME TO THE CAMPUS BULLETIN</h2>
+
+        <p class="intro">
+            Stay informed and connected with the latest school
+            announcements, academic updates, activities, and
+            achievements of Aringay National High School.
+        </p>
+
+        <!-- BULLETIN IMAGES -->
         <div class="images">
-            <img src="frog.png" alt="Image 1">
-            <img src="comsci.webp" alt="Image 2">
-            <img src="yey.webp" alt="Image 3">
+
+            <figure>
+                <img src="news.jpg" alt="School news and announcements">
+                <figcaption>School News and Announcements</figcaption>
+            </figure>
+
+            <figure>
+                <img src="enrollment.jpg" alt="School enrollment information">
+                <figcaption>Enrollment Information</figcaption>
+            </figure>
+
+            <figure>
+                <img src="event.jpg" alt="School events and activities">
+                <figcaption>School Events and Activities</figcaption>
+            </figure>
+
         </div>
+
+        <!-- SCHOOL ANNOUNCEMENTS -->
+        <section class="announcements">
+            <h2>IMPORTANT SCHOOL ANNOUNCEMENTS</h2>
+
+            <article class="notice">
+                <h3>Enrollment Schedule for SY 2026–2027</h3>
+                <p>
+                    Enrollment for School Year 2026–2027 will be
+                    held from June 1 to June 5, 2026.
+                </p>
+            </article>
+
+            <article class="notice">
+                <h3>Opening of Classes</h3>
+                <p>
+                    Classes officially begin on June 8, 2026.
+                    Students are encouraged to prepare for the
+                    upcoming academic year.
+                </p>
+            </article>
+
+            <article class="notice">
+                <h3>End of Classes</h3>
+                <p>
+                    The scheduled end of classes for School Year
+                    2026–2027 is April 8, 2027.
+                </p>
+            </article>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="about">
+            <h2>ABOUT THE CAMPUS BULLETIN</h2>
+            <p>
+                The Campus Bulletin serves as an information
+                platform for the students, teachers, parents,
+                and school community of Aringay National High
+                School. It provides updates about school
+                activities, important announcements, and
+                academic information.
+            </p>
+        </section>
+
     </main>
 
-    <aside class="right">
-        <form>
-            <label for="title">Title</label>
-            <input type="text" id="title" name="title">
+    <!-- RIGHT SIDEBAR / SUBMISSION FORM -->
+    <aside class="right" id="submit">
+
+        <h2>SUBMIT AN ANNOUNCEMENT</h2>
+
+        <p>
+            Have school news or an important announcement?
+            Share it through the form below.
+        </p>
+
+        <form action="#" method="post">
+
+            <label for="title">Announcement Title</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                required
+                maxlength="100">
+
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="academic">Academic</option>
+                <option value="announcement">School Announcement</option>
+                <option value="event">Events and Activities</option>
+                <option value="achievement">Student Achievement</option>
+                <option value="community">Community News</option>
+            </select>
+
+            <label for="date">Announcement Date</label>
+            <input
+                type="date"
+                id="date"
+                name="date">
 
             <label for="message">Message</label>
-            <textarea id="message" name="message"></textarea>
+            <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required></textarea>
 
-            <button type="submit">Post Notice</button>
+            <label for="email">Your Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                required>
+
+            <button type="submit">SUBMIT ANNOUNCEMENT</button>
+
         </form>
+
     </aside>
 
+    <!-- FOOTER -->
     <footer class="footer">
-        <h3>COLLEGE OF COMPUTER SCIENCE</h3>
+        <h3>ARINGAY NATIONAL HIGH SCHOOL</h3>
+        <p>Campus Bulletin | News • Updates • Announcements</p>
+        <p>School Year 2026–2027</p>
     </footer>
 
 </div>
