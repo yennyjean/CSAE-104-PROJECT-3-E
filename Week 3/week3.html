@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -10,7 +9,7 @@
 
 <body>
 
-    <!-- HEADER -->
+    <!-- HEADER (fixed: stays visible while the content scrolls) -->
     <header class="site-header">
 
         <!-- CAMPUS BULLETIN BANNER -->
@@ -41,13 +40,6 @@
                     <p class="banner-subtitle">
                         NEWS <span>•</span> UPDATES <span>•</span> ANNOUNCEMENTS
                     </p>
-                </div>
-
-                <!-- QR CODE -->
-                <div class="banner-qr">
-                    <img src="qr.jpg" alt="Campus Bulletin QR Code">
-                    <p>SCAN ME!</p>
-                    <small>CONNECT WITH ANHS</small>
                 </div>
 
             </div>
@@ -114,16 +106,19 @@
 
         </div>
 
-        <!-- NAVIGATION -->
+        <!-- NAVIGATION: HAMBURGER BUTTON + LEFT VERTICAL DRAWER -->
         <nav class="navigation" aria-label="Main navigation">
 
-            <a href="#home" class="home-link">HOME</a>
-
-            <!-- MOBILE MENU -->
             <details class="menu">
-                <summary>MENU</summary>
+                <summary aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </summary>
 
                 <div class="menu-content">
+
+                    <a href="#home" class="home-link">HOME</a>
 
                     <details>
                         <summary>ABOUT US</summary>
@@ -165,16 +160,6 @@
 
                 </div>
             </details>
-
-            <!-- DESKTOP NAVIGATION -->
-            <div class="desktop-links">
-                <a href="#about">ABOUT US</a>
-                <a href="#clusters">ELECTIVE CLUSTERS</a>
-                <a href="#academics">ACADEMICS</a>
-                <a href="#enrollment">ADMINISTRATION</a>
-                <a href="#students">STUDENTS</a>
-                <a href="#facilities">FACILITIES</a>
-            </div>
 
         </nav>
 
@@ -854,6 +839,51 @@
 
         </div>
     </div>
+
+    <script>
+        (function () {
+            var header = document.querySelector(".site-header");
+            var menu = document.querySelector(".menu");
+
+            /* Measure the fixed header so the content starts right below it
+               and anchor links never hide behind it */
+            function setHeaderHeight() {
+                document.documentElement.style.setProperty(
+                    "--header-h",
+                    header.offsetHeight + "px"
+                );
+            }
+
+            setHeaderHeight();
+            window.addEventListener("load", setHeaderHeight);
+            window.addEventListener("resize", setHeaderHeight);
+
+            if (window.ResizeObserver) {
+                new ResizeObserver(setHeaderHeight).observe(header);
+            }
+
+            /* Close the hamburger menu after choosing a link */
+            document.querySelectorAll(".menu-content a").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    menu.removeAttribute("open");
+                });
+            });
+
+            /* Close with the Escape key */
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    menu.removeAttribute("open");
+                }
+            });
+
+            /* Close when clicking outside the menu */
+            document.addEventListener("click", function (event) {
+                if (!menu.contains(event.target)) {
+                    menu.removeAttribute("open");
+                }
+            });
+        })();
+    </script>
 
 </body>
 </html>
