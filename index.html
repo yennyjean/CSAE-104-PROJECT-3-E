@@ -1,1332 +1,150 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Campus Bulletin - the official campus information portal of Aringay National High School.">
-    <meta name="theme-color" content="#102F5B">
-    <title>Campus Bulletin | Aringay National High School</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Programming Submissions</title>
+    <style>
+        :root {
+            --blue-dark: #0b2a5b;
+            --blue: #1d4ed8;
+            --blue-light: #e8f0ff;
+            --orange: #f97316;
+            --orange-dark: #c2570c;
+            --yellow: #facc15;
+            --ink: #14213d;
+            --white: #ffffff;
+        }
 
-    <!-- Runs first: applies the saved/system theme and locks scrolling
-         while the splash screen is showing (prevents a white flash) -->
-    <script>
-        (function () {
-            var theme = null;
-            try { theme = localStorage.getItem("anhs-theme"); } catch (e) {}
-            if (theme !== "dark" && theme !== "light") {
-                theme = window.matchMedia &&
-                        window.matchMedia("(prefers-color-scheme: dark)").matches
-                        ? "dark" : "light";
-            }
-            document.documentElement.setAttribute("data-theme", theme);
-            document.documentElement.classList.add("splash-active");
-        })();
-    </script>
-    <noscript><style>#splash { display: none; }</style></noscript>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <link rel="stylesheet" href="styles.css">
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+            color: var(--ink);
+            background: var(--blue-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+            color: var(--white);
+            text-align: center;
+            padding: 3.5rem 1.5rem 4rem;
+            border-bottom: 8px solid var(--yellow);
+            position: relative;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            left: 0; right: 0; bottom: -8px;
+            height: 8px;
+            background: linear-gradient(90deg, var(--orange) 0 33%, var(--yellow) 33% 66%, var(--orange) 66% 100%);
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 6vw, 3.25rem);
+            letter-spacing: 0.02em;
+        }
+
+        header h2 {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.3rem 1.2rem;
+            background: var(--orange);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border-radius: 999px;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem 3rem;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .week {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.1rem 1.4rem;
+            background: var(--white);
+            color: var(--blue-dark);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-left: 8px solid var(--orange);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(11, 42, 91, 0.12);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .week .num {
+            flex: none;
+            width: 2.6rem;
+            height: 2.6rem;
+            display: grid;
+            place-items: center;
+            background: var(--yellow);
+            color: var(--blue-dark);
+            border-radius: 50%;
+            font-weight: 800;
+        }
+
+        .week .arrow {
+            margin-left: auto;
+            color: var(--orange);
+            font-size: 1.4rem;
+            transition: transform 0.15s ease;
+        }
+
+        .week:hover,
+        .week:focus-visible {
+            transform: translateY(-3px);
+            background: var(--blue);
+            color: var(--white);
+            border-left-color: var(--yellow);
+            box-shadow: 0 8px 18px rgba(29, 78, 216, 0.3);
+            outline: none;
+        }
+
+        .week:hover .arrow,
+        .week:focus-visible .arrow {
+            transform: translateX(4px);
+            color: var(--yellow);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: var(--blue-dark);
+            color: var(--yellow);
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
-
 <body>
-
-    <!-- SPLASH SCREEN (loading screen) -->
-    <div id="splash" role="status" aria-live="polite">
-        <div class="splash-inner">
-            <div class="splash-logo">
-                <img src="logo.jpg" alt="ANHS School Logo">
-            </div>
-            <p class="splash-label">CAMPUS BULLETIN</p>
-            <div class="splash-title">ARINGAY NATIONAL <span>HIGHSCHOOL</span></div>
-            <div class="splash-bar" aria-hidden="true"><span></span></div>
-            <p class="splash-text">LOADING YOUR CAMPUS NEWS...</p>
-        </div>
-    </div>
-
-    <!-- HEADER (fixed: stays visible while the content scrolls) -->
-    <header class="site-header">
-
-        <!-- CAMPUS BULLETIN BANNER -->
-        <div class="masthead">
-
-            <div class="banner-top">
-                <span>CAMPUS BULLETIN</span>
-                <span>THE OFFICIAL CAMPUS INFORMATION PORTAL</span>
-            </div>
-
-            <div class="banner-main">
-
-                <!-- SCHOOL LOGO -->
-                <div class="banner-logo">
-                    <img src="logo.jpg" alt="ANHS School Logo">
-                </div>
-
-                <!-- MAIN TITLE -->
-                <div class="banner-title">
-                    <p class="banner-label">THE VOICE OF THE CAMPUS</p>
-
-                    <h1>
-                        ARINGAY NATIONAL <span>HIGHSCHOOL</span>
-                    </h1>
-
-                    <div class="banner-line"></div>
-
-                    <p class="banner-subtitle">
-                        NEWS <span>•</span> UPDATES <span>•</span> ANNOUNCEMENTS
-                    </p>
-                </div>
-
-            </div>
-
-            <!-- BANNER BOTTOM -->
-            <div class="banner-bottom">
-
-                <!-- SOCIAL MEDIA -->
-                <div class="banner-socials">
-
-                    <a href="https://web.facebook.com/anhslaunion"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4z"/>
-                        </svg>
-                        Facebook
-                    </a>
-
-                    <a href="https://www.instagram.com/p/DcVPK19kY_f/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Instagram">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="3" y="3" width="18" height="18" rx="5"/>
-                            <circle cx="12" cy="12" r="4"/>
-                            <circle cx="17.5" cy="6.5" r="1" class="filled-dot"/>
-                        </svg>
-                        Instagram
-                    </a>
-
-                    <a href="https://www.youtube.com/channel/UCD5DgubsCshwLtZG1LEccyQ"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="YouTube">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.5v-7l6 3.5-6 3.5z"/>
-                        </svg>
-                        YouTube
-                    </a>
-
-                </div>
-
-                <!-- SEARCH AND ACCOUNT -->
-                <div class="banner-tools">
-
-                    <form class="banner-search" id="search-form" action="#" method="get" role="search">
-                        <input type="search"
-                               id="search-input"
-                               name="search"
-                               placeholder="Search campus bulletin..."
-                               autocomplete="off"
-                               aria-label="Search campus bulletin"
-                               aria-controls="search-results">
-                        <button type="submit">SEARCH</button>
-                    </form>
-
-                    <div class="banner-account">
-                        <a href="#login" class="banner-login">LOG IN</a>
-                        <a href="#register" class="banner-register">REGISTER</a>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- NAVIGATION: HAMBURGER BUTTON + LEFT DRAWER + THEME BUTTON -->
-        <nav class="navigation" aria-label="Main navigation">
-
-            <details class="menu">
-                <summary aria-label="Toggle navigation menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </summary>
-
-                <div class="menu-content">
-
-                    <a href="#home" class="home-link">HOME</a>
-
-                    <details>
-                        <summary>ABOUT US</summary>
-                        <a href="#glance">ANHS at a Glance</a>
-                        <a href="#profile">Institutional Profile</a>
-                        <a href="#administration">Administration</a>
-                        <a href="#hymn-seal">Hymn and Seal</a>
-                        <a href="#sustainability">Environmental Sustainability</a>
-                    </details>
-
-                    <details>
-                        <summary>ELECTIVE CLUSTERS</summary>
-                        <a href="#arts">Arts, Social Sciences, and Humanities</a>
-                        <a href="#business">Business and Entrepreneurship</a>
-                        <a href="#stem">STEM</a>
-                    </details>
-
-                    <details>
-                        <summary>ACADEMICS</summary>
-                        <a href="#programs">Academic Programs</a>
-                        <a href="#calendar">Academic Calendar</a>
-                    </details>
-
-                    <details>
-                        <summary>ADMINISTRATION</summary>
-                        <a href="#enrollment">Enrollment Procedure</a>
-                    </details>
-
-                    <details>
-                        <summary>STUDENTS</summary>
-                        <a href="#organizations">Student Organizations</a>
-                    </details>
-
-                    <details>
-                        <summary>FACILITIES</summary>
-                        <a href="#cafeteria">Cafeteria</a>
-                        <a href="#clinic">Dental / Medical Clinic</a>
-                    </details>
-
-                </div>
-            </details>
-
-            <!-- DARK / LIGHT MODE BUTTON -->
-            <button type="button"
-                    class="theme-toggle"
-                    id="theme-toggle"
-                    aria-pressed="false"
-                    aria-label="Switch to dark mode">
-                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
-                </svg>
-                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4.5"/>
-                    <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>
-                </svg>
-                <span class="theme-label">DARK</span>
-            </button>
-
-        </nav>
-
-        <!-- SEARCH RESULTS PANEL -->
-        <div class="search-results" id="search-results" hidden>
-            <div class="search-results-head">
-                <span id="search-count" aria-live="polite"></span>
-                <div class="search-actions">
-                    <button type="button" id="search-prev" aria-label="Previous match">&#8249;</button>
-                    <button type="button" id="search-next" aria-label="Next match">&#8250;</button>
-                    <button type="button" id="search-clear" aria-label="Clear search">CLEAR</button>
-                </div>
-            </div>
-            <ul class="search-list" id="search-list"></ul>
-        </div>
-
+    <header>
+        <h1>Web Programming</h1>
+        <h2>Submissions</h2>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main id="home">
-
-        <!-- FEATURED NEWS -->
-        <section class="front-page">
-
-            <div class="edition">
-                <span>THE ANHS CAMPUS EDITION</span>
-                <span>NEWS • COMMUNITY • SCHOOL LIFE</span>
-            </div>
-
-            <div class="front-grid">
-
-                <article class="featured-news">
-
-                    <div class="featured-image">
-                        <img src="news.jpg" alt="Featured ANHS News">
-                        <span>FEATURED CAMPUS NEWS</span>
-                    </div>
-
-                    <div class="news-content">
-
-                        <p class="category">TOP STORY / ACADEMIC</p>
-
-                        <h2>
-                            ARINGAY NATIONAL HIGH SCHOOL CLUSTER SCHOOLS
-                            PRESS CONFERENCE 3-PEAT OVERALL CHAMPION
-                        </h2>
-
-                        <p class="byline">
-                            CAMPUS BULLETIN • SEPTEMBER 26, 2026
-                        </p>
-
-                        <p>
-                            Mula sa una, pangalawa, at ngayo’y pangatlong
-                            edisyon ng Cluster Schools Press Conference ng
-                            Aringay Cluster, isang paaralan ang patuloy na
-                            nangingibabaw sa lahat—Aringay National High School.
-                        </p>
-
-                        <p>
-                            Muling pinatunayan ng mga campus journalists ng
-                            Aringay National High School, na binubuo ng mga
-                            mamamahayag ng Ang Bula at The Gazers, ang kanilang
-                            husay at dedikasyon sa larangan ng pamamahayag
-                            matapos muling maiuwi ang pinakamataas na
-                            pagkilala bilang Overall Champions.
-                        </p>
-
-                        <a href="#students" class="read-more">
-                            EXPLORE CAMPUS LIFE →
-                        </a>
-
-                    </div>
-
-                </article>
-
-                <!-- SIDE NEWS -->
-                <aside class="side-news">
-
-                    <article class="side-story">
-                        <img src="students.jpg" alt="Students inside a classroom">
-
-                        <p class="category">ADMISSIONS</p>
-                        <h3>Enrollment Information</h3>
-
-                        <p>
-                            Learn about the enrollment procedure and prepare
-                            the necessary requirements before registration.
-                        </p>
-
-                        <a href="#enrollment" class="read-more">
-                            VIEW PROCEDURE →
-                        </a>
-                    </article>
-
-                    <article class="side-story">
-                        <img src="event.jpg" alt="School event">
-
-                        <p class="category">CAMPUS LIFE</p>
-                        <h3>Campus Activities and Updates</h3>
-
-                        <p>
-                            Discover school programs, student activities,
-                            and community highlights.
-                        </p>
-
-                        <a href="#students" class="read-more">
-                            EXPLORE MORE →
-                        </a>
-                    </article>
-
-                </aside>
-
-            </div>
-
-        </section>
-
-        <!-- QUICK LINKS -->
-        <section class="quick-links">
-
-            <div>
-                <span>01</span>
-                <h3>ABOUT THE SCHOOL</h3>
-                <a href="#about">Discover ANHS →</a>
-            </div>
-
-            <div>
-                <span>02</span>
-                <h3>ACADEMIC PATHWAYS</h3>
-                <a href="#clusters">Explore Clusters →</a>
-            </div>
-
-            <div>
-                <span>03</span>
-                <h3>STUDENT SERVICES</h3>
-                <a href="#facilities">View Facilities →</a>
-            </div>
-
-        </section>
-
-        <!-- LATEST SCHOOL NOTICES -->
-        <section class="content-section" id="notices">
-
-            <div class="section-heading">
-                <div>
-                    <small>STAY INFORMED</small>
-                    <h2>LATEST <span>NOTICES</span></h2>
-                </div>
-
-                <p>
-                    Important announcements, school schedules,
-                    and updates for the ANHS community.
-                </p>
-            </div>
-
-            <div class="notices">
-
-                <article class="notice">
-                    <img src="enrollment.jpg" alt="School enrollment">
-                    <div class="notice-content">
-                        <p class="category">ADMISSIONS</p>
-                        <h3>Enrollment Period for SY 2026–2027</h3>
-                        <p class="byline">JUNE 1–5, 2026</p>
-                        <p>
-                            Enrollment for School Year 2026–2027
-                            will be conducted from June 1 to 5, 2026.
-                        </p>
-                        <a href="#enrollment" class="read-more">READ MORE →</a>
-                    </div>
-                </article>
-
-                <article class="notice">
-                    <img src="school.jpg" alt="School building">
-                    <div class="notice-content">
-                        <p class="category">ACADEMIC</p>
-                        <h3>Opening of Classes</h3>
-                        <p class="byline">JUNE 8, 2026</p>
-                        <p>
-                            Classes for School Year 2026–2027
-                            officially begin on June 8, 2026.
-                        </p>
-                        <a href="#calendar" class="read-more">VIEW CALENDAR →</a>
-                    </div>
-                </article>
-
-                <article class="notice">
-                    <img src="students.jpg" alt="Students at school">
-                    <div class="notice-content">
-                        <p class="category">ACADEMIC</p>
-                        <h3>End of School Year 2026–2027</h3>
-                        <p class="byline">APRIL 8, 2027</p>
-                        <p>
-                            The scheduled end of classes for
-                            School Year 2026–2027 is April 8, 2027.
-                        </p>
-                        <a href="#calendar" class="read-more">VIEW CALENDAR →</a>
-                    </div>
-                </article>
-
-                <article class="notice">
-                    <img src="event.jpg" alt="School activities">
-                    <div class="notice-content">
-                        <p class="category">CAMPUS LIFE</p>
-                        <h3>School Activities and Events</h3>
-                        <p class="byline">SCHOOL COMMUNITY</p>
-                        <p>
-                            Stay updated on school programs,
-                            activities, and community events.
-                        </p>
-                        <a href="#students" class="read-more">EXPLORE MORE →</a>
-                    </div>
-                </article>
-
-                <article class="notice">
-                    <img src="news.jpg" alt="Campus journalism">
-                    <div class="notice-content">
-                        <p class="category">STUDENT ACHIEVEMENT</p>
-                        <h3>Campus Journalism Achievement</h3>
-                        <p class="byline">ANHS CAMPUS JOURNALISTS</p>
-                        <p>
-                            Recognizing the dedication and achievements
-                            of the school's campus journalists.
-                        </p>
-                        <a href="#students" class="read-more">READ MORE →</a>
-                    </div>
-                </article>
-
-                <article class="notice">
-                    <img src="canteen.jpg" alt="School facility">
-                    <div class="notice-content">
-                        <p class="category">STUDENT SERVICES</p>
-                        <h3>School Facilities and Services</h3>
-                        <p class="byline">SCHOOL INFORMATION</p>
-                        <p>
-                            Get information about facilities and
-                            services available within the school.
-                        </p>
-                        <a href="#facilities" class="read-more">LEARN MORE →</a>
-                    </div>
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- ABOUT US -->
-        <section class="content-section" id="about">
-
-            <div class="section-heading">
-                <div>
-                    <small>GET TO KNOW OUR SCHOOL</small>
-                    <h2>ABOUT <span>ANHS</span></h2>
-                </div>
-
-                <p>
-                    A closer look at the school's identity, history,
-                    administration, and community.
-                </p>
-            </div>
-
-            <div class="card-grid five-columns">
-
-                <article class="info-card" id="glance">
-                    <img src="school.jpg" alt="School building">
-                    <div>
-                        <small>01 / SCHOOL</small>
-                        <h3>ANHS at a Glance</h3>
-                        <p>
-                            Get to know Aringay National High School
-                            and its learning community.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="info-card" id="profile">
-                    <img src="inst.jpg" alt="Students learning">
-                    <div>
-                        <small>02 / IDENTITY</small>
-                        <h3>Institutional Profile</h3>
-                        <p>
-                            School background, vision, mission,
-                            and institutional information.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="info-card" id="administration">
-                    <img src="adm.jpg" alt="School administration">
-                    <div>
-                        <small>03 / LEADERSHIP</small>
-                        <h3>Administration</h3>
-                        <p>
-                            Information about school leadership
-                            and administrative services.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="info-card" id="hymn-seal">
-                    <img src="logo.jpg" alt="ANHS school seal">
-                    <div>
-                        <small>04 / TRADITION</small>
-                        <h3>Hymn and Seal</h3>
-                        <p>
-                            Discover the school's hymn, seal,
-                            and symbols of identity.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="info-card" id="sustainability">
-                    <img src="environment.jpg" alt="Green environment">
-                    <div>
-                        <small>05 / ENVIRONMENT</small>
-                        <h3>Environmental Sustainability</h3>
-                        <p>
-                            Environmental awareness and
-                            sustainability initiatives.
-                        </p>
-                    </div>
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- ELECTIVE CLUSTERS -->
-        <section class="content-section dark-section" id="clusters">
-
-            <div class="section-heading">
-                <div>
-                    <small>EXPLORE LEARNING PATHWAYS</small>
-                    <h2>ELECTIVE <span>CLUSTERS</span></h2>
-                </div>
-
-                <p>
-                    Explore different fields of interest and
-                    possible academic and career pathways.
-                </p>
-            </div>
-
-            <div class="cluster-grid">
-
-                <article class="cluster-card" id="arts">
-                    <small>01 / PEOPLE • CULTURE • SOCIETY</small>
-                    <h3>Arts, Social Sciences, and Humanities</h3>
-                    <p>
-                        Education, psychology, communication,
-                        political science, and social work.
-                    </p>
-                </article>
-
-                <article class="cluster-card" id="business">
-                    <small>02 / ENTERPRISE • LEADERSHIP</small>
-                    <h3>Business and Entrepreneurship</h3>
-                    <p>
-                        Accounting, business management,
-                        marketing, and entrepreneurship.
-                    </p>
-                </article>
-
-                <article class="cluster-card" id="stem">
-                    <small>03 / SCIENCE • INNOVATION</small>
-                    <h3>STEM</h3>
-                    <p>
-                        Science, engineering, mathematics,
-                        health, and technology.
-                    </p>
-                </article>
-
-            </div>
-
-            <p class="disclaimer">
-                Cluster descriptions are informational overviews.
-            </p>
-
-        </section>
-
-        <!-- ACADEMICS -->
-        <section class="content-section" id="academics">
-
-            <div class="section-heading">
-                <div>
-                    <small>LEARNING AND DEVELOPMENT</small>
-                    <h2>ACADEMIC <span>DESK</span></h2>
-                </div>
-
-                <p>
-                    Academic information and resources
-                    for learners and their families.
-                </p>
-            </div>
-
-            <div class="academic-grid">
-
-                <article class="academic-feature" id="programs">
-                    <img src="cctv.jpg" alt="Classroom learning">
-
-                    <div>
-                        <p class="category">ACADEMICS</p>
-                        <h3>Academic Programs</h3>
-                        <p>
-                            Information about academic programs,
-                            learning areas, and available pathways.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="calendar-card">
-                    <p class="category">IMPORTANT REFERENCE</p>
-                    <h3>Academic Calendar</h3>
-                    <p>
-                        View the enrollment period, opening of classes,
-                        and end of the academic year in the school calendar.
-                    </p>
-                    <a href="#calendar" class="read-more">VIEW SCHOOL CALENDAR →</a>
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- ENROLLMENT -->
-        <section class="content-section enrollment-section" id="enrollment">
-
-            <div class="enrollment-image">
-                <img src="enrollment.jpg" alt="School enrollment">
-            </div>
-
-            <div class="enrollment-text">
-
-                <small>FOR INCOMING GRADE 11 LEARNERS</small>
-                <h2>ENROLLMENT <span>PROCEDURE</span></h2>
-
-                <p>
-                    Follow these steps to learn about the school's
-                    enrollment process.
-                </p>
-
-                <ol>
-                    <li>
-                        Go to the SHS building near the quadrangle
-                        and look for Room 1 to fill out the form.
-                    </li>
-                    <li>
-                        Proceed to the first-floor Room 2
-                        for the reading assessment.
-                    </li>
-                    <li>
-                        Proceed to the assigned Brigada room.
-                    </li>
-                    <li>
-                        Go back to Room 1 for final admission
-                        and selection.
-                    </li>
-                </ol>
-
-            </div>
-
-        </section>
-
-        <!-- STUDENTS -->
-        <section class="content-section" id="students">
-
-            <div class="section-heading">
-                <div>
-                    <small>BEYOND THE CLASSROOM</small>
-                    <h2>STUDENT <span>CORNER</span></h2>
-                </div>
-
-                <p>
-                    A space for student participation,
-                    leadership, and school activities.
-                </p>
-            </div>
-
-            <article class="student-feature" id="organizations">
-
-                <img src="event.jpg" alt="Student activities">
-
-                <div>
-                    <p class="category">STUDENT LIFE</p>
-                    <h3>Student Organizations</h3>
-
-                    <p>
-                        Student organizations provide opportunities
-                        for learners to participate in activities,
-                        develop leadership skills, and work with
-                        fellow students.
-                    </p>
-
-                    <p>
-                        Add the official list of recognized
-                        organizations and their descriptions here.
-                    </p>
-                </div>
-
-            </article>
-
-        </section>
-
-        <!-- FACILITIES -->
-        <section class="content-section" id="facilities">
-
-            <div class="section-heading">
-                <div>
-                    <small>OUR SCHOOL ENVIRONMENT</small>
-                    <h2>SCHOOL <span>FACILITIES</span></h2>
-                </div>
-
-                <p>
-                    Facilities and services that support
-                    students' everyday school experience.
-                </p>
-            </div>
-
-            <div class="facility-grid">
-
-                <article class="info-card" id="cafeteria">
-                    <img src="canteen.jpg" alt="School cafeteria">
-
-                    <div>
-                        <small>SCHOOL FACILITY</small>
-                        <h3>Cafeteria</h3>
-                        <p>
-                            A designated area where students
-                            can purchase food and refreshments.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="info-card" id="clinic">
-                    <img src="clinic.jpg" alt="Medical clinic">
-
-                    <div>
-                        <small>STUDENT SERVICES</small>
-                        <h3>Dental / Medical Clinic</h3>
-                        <p>
-                            Information about available school
-                            health services and student assistance.
-                        </p>
-                    </div>
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- CLOSING SECTION -->
-        <section class="closing-section">
-            <small>ARINGAY NATIONAL HIGH SCHOOL</small>
-            <h2>INFORMED STUDENTS. UNITED COMMUNITY.</h2>
-            <p>
-                Your source for school information, announcements,
-                academic updates, and campus activities.
-            </p>
-        </section>
-
+    <main>
+        <a class="week" href="Week 1/week1.html"><span class="num">1</span> Week 1 <span class="arrow">&rarr;</span></a>
+        <a class="week" href="Week 2/week2.html"><span class="num">2</span> Week 2 <span class="arrow">&rarr;</span></a>
+        <a class="week" href="Week 3/week3.html"><span class="num">3</span> Week 3 <span class="arrow">&rarr;</span></a>
+        <a class="week" href="Week 4/week4.html"><span class="num">4</span> Week 4 <span class="arrow">&rarr;</span></a>
     </main>
 
-    <!-- SIDEBAR: ACADEMIC CALENDAR -->
-    <aside class="calendar-sidebar" id="calendar">
-
-        <div class="sidebar-heading">
-            <small>IMPORTANT SCHOOL DATES</small>
-            <h2>ACADEMIC <span>CALENDAR</span></h2>
-            <p>School Year 2026–2027</p>
-        </div>
-
-        <div class="calendar-table-wrapper">
-            <table>
-                <caption>ANHS Academic Calendar 2026–2027</caption>
-
-                <thead>
-                    <tr>
-                        <th scope="col">School Activity</th>
-                        <th scope="col">Date</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>Enrollment Period</td>
-                        <td>June 1–5, 2026</td>
-                    </tr>
-                    <tr>
-                        <td>Opening of Classes</td>
-                        <td>June 8, 2026</td>
-                    </tr>
-                    <tr>
-                        <td>End of Classes</td>
-                        <td>April 8, 2027</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <p class="calendar-note">
-            Please refer to official school announcements
-            for additional dates and schedule changes.
-        </p>
-
-    </aside>
-
-    <!-- FOOTER -->
-    <footer>
-
-        <div class="footer-content">
-
-            <div>
-                <h2>CAMPUS BULLETIN</h2>
-                <p>ARINGAY NATIONAL HIGH SCHOOL | ANHS</p>
-                <p>NEWS • UPDATES • ANNOUNCEMENTS</p>
-            </div>
-
-            <div class="footer-motto">
-                <h3>THE ANHS CAMPUS EDITION</h3>
-                <p>Keeping the school community informed.</p>
-            </div>
-
-            <div class="footer-social">
-                <h3>CONNECT WITH US</h3>
-                <a href="https://www.facebook.com/ANHSPAGE">Facebook</a>
-                <a href="https://www.instagram.com/ANHSPAGE">Instagram</a>
-                <a href="https://www.youtube.com/@ANHSHANNEL">YouTube</a>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            © 2026 Campus Bulletin | Aringay National High School
-        </div>
-
-    </footer>
-
-    <!-- LOGIN POPUP -->
-    <div class="popup" id="login">
-        <div class="popup-content">
-
-            <a href="#" class="close-popup">&times;</a>
-
-            <p class="popup-brand">CAMPUS BULLETIN</p>
-            <small>WELCOME BACK</small>
-            <h2>Log In</h2>
-
-            <form>
-                <label for="login-email">Email Address</label>
-                <input type="email" id="login-email" placeholder="Enter your email">
-
-                <label for="login-password">Password</label>
-                <input type="password" id="login-password" placeholder="Enter your password">
-
-                <button type="button">LOG IN</button>
-            </form>
-
-            <p class="popup-note">
-                Don't have an account?
-                <a href="#register">Sign Up</a>
-            </p>
-
-        </div>
-    </div>
-
-    <!-- REGISTER POPUP -->
-    <div class="popup" id="register">
-        <div class="popup-content">
-
-            <a href="#" class="close-popup">&times;</a>
-
-            <p class="popup-brand">CAMPUS BULLETIN</p>
-            <small>JOIN OUR COMMUNITY</small>
-            <h2>Create an Account</h2>
-
-            <form>
-                <label for="register-name">Full Name</label>
-                <input type="text" id="register-name" placeholder="Enter your full name">
-
-                <label for="register-email">Email Address</label>
-                <input type="email" id="register-email" placeholder="Enter your email">
-
-                <label for="register-password">Password</label>
-                <input type="password" id="register-password" placeholder="Create a password">
-
-                <button type="button">SIGN UP</button>
-            </form>
-
-            <p class="popup-note">
-                Already have an account?
-                <a href="#login">Log In</a>
-            </p>
-
-        </div>
-    </div>
-
-    <script>
-        (function () {
-            "use strict";
-
-            var root = document.documentElement;
-            var header = document.querySelector(".site-header");
-            var menu = document.querySelector(".menu");
-            var reduceMotion = window.matchMedia &&
-                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-            /* =====================================
-               1. FIXED HEADER HEIGHT
-               (content starts below the banner and
-               anchor links never hide behind it)
-            ===================================== */
-
-            function setHeaderHeight() {
-                root.style.setProperty("--header-h", header.offsetHeight + "px");
-            }
-
-            setHeaderHeight();
-            window.addEventListener("load", setHeaderHeight);
-            window.addEventListener("resize", setHeaderHeight);
-
-            if (window.ResizeObserver) {
-                new ResizeObserver(setHeaderHeight).observe(header);
-            }
-
-            /* =====================================
-               2. SPLASH SCREEN
-            ===================================== */
-
-            var splash = document.getElementById("splash");
-            var startTime = Date.now();
-            var MIN_SPLASH = 1800;      /* shortest time the splash is shown (ms) */
-            var splashDone = false;
-
-            function hideSplash() {
-                if (splashDone) { return; }
-                splashDone = true;
-                splash.classList.add("splash-hidden");
-                root.classList.remove("splash-active");
-                setTimeout(function () { splash.style.display = "none"; }, 700);
-            }
-
-            function whenReady() {
-                var wait = Math.max(0, MIN_SPLASH - (Date.now() - startTime));
-                setTimeout(hideSplash, wait);
-            }
-
-            if (document.readyState === "complete") {
-                whenReady();
-            } else {
-                window.addEventListener("load", whenReady);
-            }
-
-            /* safety: never keep the visitor waiting */
-            setTimeout(hideSplash, 6000);
-
-            /* =====================================
-               3. DARK / LIGHT MODE
-            ===================================== */
-
-            var themeBtn = document.getElementById("theme-toggle");
-            var themeLabel = themeBtn.querySelector(".theme-label");
-
-            function applyTheme(theme, save) {
-                var dark = theme === "dark";
-                root.setAttribute("data-theme", theme);
-                themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
-                themeBtn.setAttribute(
-                    "aria-label",
-                    dark ? "Switch to light mode" : "Switch to dark mode"
-                );
-                themeLabel.textContent = dark ? "LIGHT" : "DARK";
-
-                if (save) {
-                    try { localStorage.setItem("anhs-theme", theme); } catch (e) {}
-                }
-            }
-
-            applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
-
-            themeBtn.addEventListener("click", function () {
-                var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-                applyTheme(next, true);
-            });
-
-            /* =====================================
-               4. HAMBURGER MENU BEHAVIOR
-            ===================================== */
-
-            document.querySelectorAll(".menu-content a").forEach(function (link) {
-                link.addEventListener("click", function () {
-                    menu.removeAttribute("open");
-                });
-            });
-
-            document.addEventListener("click", function (event) {
-                if (!menu.contains(event.target)) {
-                    menu.removeAttribute("open");
-                }
-            });
-
-            /* =====================================
-               5. SEARCH (finds and highlights every
-                  match in the page content)
-            ===================================== */
-
-            var form = document.getElementById("search-form");
-            var input = document.getElementById("search-input");
-            var panel = document.getElementById("search-results");
-            var countEl = document.getElementById("search-count");
-            var listEl = document.getElementById("search-list");
-            var prevBtn = document.getElementById("search-prev");
-            var nextBtn = document.getElementById("search-next");
-            var clearBtn = document.getElementById("search-clear");
-
-            var searchRoots = [
-                document.querySelector("main"),
-                document.querySelector(".calendar-sidebar"),
-                document.querySelector("footer")
-            ];
-
-            var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, MARK: 1 };
-            var MAX_LISTED = 50;
-
-            var marks = [];
-            var current = -1;
-            var lastQuery = "";
-            var typingTimer = null;
-
-            function showPanel() {
-                panel.hidden = false;
-                menu.removeAttribute("open");
-            }
-
-            function hidePanel() {
-                panel.hidden = true;
-            }
-
-            /* remove all highlights and restore the original text */
-            function clearHighlights() {
-                document.querySelectorAll("mark.search-hit").forEach(function (m) {
-                    var parent = m.parentNode;
-                    parent.replaceChild(document.createTextNode(m.textContent), m);
-                    parent.normalize();
-                });
-                marks = [];
-                current = -1;
-            }
-
-            function buildPattern(query) {
-                var escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-                /* spaces match any amount of whitespace (line breaks in the HTML) */
-                return escaped.replace(/\s+/g, "\\s+");
-            }
-
-            /* wrap every match in <mark class="search-hit"> */
-            function highlight(query) {
-                var pattern = buildPattern(query);
-                var testRe = new RegExp(pattern, "i");
-                var splitRe = new RegExp("(" + pattern + ")", "gi");
-                var nodes = [];
-
-                searchRoots.forEach(function (rootEl) {
-                    if (!rootEl) { return; }
-
-                    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
-                        acceptNode: function (node) {
-                            var parent = node.parentNode;
-                            if (!node.nodeValue.trim()) { return NodeFilter.FILTER_REJECT; }
-                            if (parent && SKIP_TAGS[parent.nodeName]) { return NodeFilter.FILTER_REJECT; }
-                            return testRe.test(node.nodeValue)
-                                ? NodeFilter.FILTER_ACCEPT
-                                : NodeFilter.FILTER_REJECT;
-                        }
-                    });
-
-                    while (walker.nextNode()) {
-                        nodes.push(walker.currentNode);
-                    }
-                });
-
-                nodes.forEach(function (node) {
-                    var parts = node.nodeValue.split(splitRe);
-                    var frag = document.createDocumentFragment();
-
-                    parts.forEach(function (part, i) {
-                        if (i % 2 === 1) {
-                            var mark = document.createElement("mark");
-                            mark.className = "search-hit";
-                            mark.textContent = part;
-                            frag.appendChild(mark);
-                        } else if (part) {
-                            frag.appendChild(document.createTextNode(part));
-                        }
-                    });
-
-                    node.parentNode.replaceChild(frag, node);
-                });
-
-                marks = Array.prototype.slice.call(
-                    document.querySelectorAll("mark.search-hit")
-                );
-            }
-
-            /* name of the section a match belongs to */
-            function sectionLabel(el) {
-                var sec = el.closest("footer, aside.calendar-sidebar, section");
-                if (!sec) { return "Page"; }
-                if (sec.matches("footer")) { return "Footer"; }
-                if (sec.classList.contains("front-page")) { return "Featured News"; }
-                if (sec.classList.contains("quick-links")) { return "Quick Links"; }
-                if (sec.classList.contains("closing-section")) { return "Closing"; }
-
-                var h = sec.querySelector(
-                    ".section-heading h2, .sidebar-heading h2, .enrollment-text h2"
-                );
-                return h ? h.textContent.replace(/\s+/g, " ").trim() : "Page";
-            }
-
-            /* short text around a match, shown in the results list */
-            function snippetParts(mark) {
-                var prev = mark.previousSibling;
-                var next = mark.nextSibling;
-                var before = prev && prev.nodeType === 3 ? prev.nodeValue.replace(/\s+/g, " ") : "";
-                var after = next && next.nodeType === 3 ? next.nodeValue.replace(/\s+/g, " ") : "";
-
-                if (before.length > 35) { before = "…" + before.slice(-35); }
-                if (after.length > 45) { after = after.slice(0, 45) + "…"; }
-
-                return { before: before, after: after };
-            }
-
-            function buildList() {
-                listEl.textContent = "";
-
-                var shown = Math.min(marks.length, MAX_LISTED);
-
-                for (var i = 0; i < shown; i++) {
-                    var li = document.createElement("li");
-                    var btn = document.createElement("button");
-                    var sec = document.createElement("span");
-                    var snip = document.createElement("span");
-                    var strong = document.createElement("strong");
-                    var parts = snippetParts(marks[i]);
-
-                    btn.type = "button";
-                    btn.setAttribute("data-index", i);
-
-                    sec.className = "result-section";
-                    sec.textContent = sectionLabel(marks[i]);
-
-                    snip.className = "result-snippet";
-                    strong.textContent = marks[i].textContent;
-                    snip.appendChild(document.createTextNode(parts.before));
-                    snip.appendChild(strong);
-                    snip.appendChild(document.createTextNode(parts.after));
-
-                    btn.appendChild(sec);
-                    btn.appendChild(snip);
-                    li.appendChild(btn);
-                    listEl.appendChild(li);
-                }
-
-                if (marks.length > MAX_LISTED) {
-                    var note = document.createElement("li");
-                    note.className = "search-note";
-                    note.textContent = "Showing the first " + MAX_LISTED + " of " +
-                        marks.length + " matches. Use the arrows to see all of them.";
-                    listEl.appendChild(note);
-                }
-            }
-
-            function updateButtons() {
-                var has = marks.length > 0;
-                prevBtn.disabled = !has;
-                nextBtn.disabled = !has;
-            }
-
-            /* scroll to a match and mark it as the current one */
-            function goTo(index) {
-                if (!marks.length) { return; }
-
-                current = (index + marks.length) % marks.length;
-
-                marks.forEach(function (m) { m.classList.remove("current"); });
-
-                var target = marks[current];
-                target.classList.add("current");
-                target.scrollIntoView({
-                    behavior: reduceMotion ? "auto" : "smooth",
-                    block: "center"
-                });
-
-                countEl.textContent = (current + 1) + " of " + marks.length +
-                    " for “" + lastQuery + "”";
-            }
-
-            function runSearch(raw, jump) {
-                var query = raw.trim().replace(/\s+/g, " ");
-
-                clearHighlights();
-                listEl.textContent = "";
-                lastQuery = "";
-
-                if (query.length === 0) {
-                    updateButtons();
-                    hidePanel();
-                    return;
-                }
-
-                if (query.length < 2) {
-                    countEl.textContent = "Type at least 2 letters to search.";
-                    updateButtons();
-                    showPanel();
-                    return;
-                }
-
-                lastQuery = query;
-                highlight(query);
-                updateButtons();
-                showPanel();
-
-                if (!marks.length) {
-                    countEl.textContent = "No results for “" + query + "”";
-                    return;
-                }
-
-                countEl.textContent = marks.length +
-                    (marks.length === 1 ? " match" : " matches") +
-                    " for “" + query + "”";
-
-                buildList();
-
-                if (jump) { goTo(0); }
-            }
-
-            function clearSearch() {
-                input.value = "";
-                clearTimeout(typingTimer);
-                clearHighlights();
-                listEl.textContent = "";
-                lastQuery = "";
-                updateButtons();
-                hidePanel();
-            }
-
-            /* press Enter / SEARCH: jump to first match, press again for the next */
-            form.addEventListener("submit", function (event) {
-                event.preventDefault();
-                clearTimeout(typingTimer);
-
-                var query = input.value.trim().replace(/\s+/g, " ");
-
-                if (query && query === lastQuery && marks.length) {
-                    goTo(current + 1);
-                } else {
-                    runSearch(input.value, true);
-                }
-            });
-
-            /* live highlighting while typing */
-            input.addEventListener("input", function () {
-                clearTimeout(typingTimer);
-                typingTimer = setTimeout(function () {
-                    runSearch(input.value, false);
-                }, 250);
-            });
-
-            /* Shift + Enter = previous match */
-            input.addEventListener("keydown", function (event) {
-                if (event.key === "Enter" && event.shiftKey) {
-                    event.preventDefault();
-                    goTo(current - 1);
-                }
-            });
-
-            input.addEventListener("focus", function () {
-                if (lastQuery) { panel.hidden = false; }
-            });
-
-            prevBtn.addEventListener("click", function () { goTo(current - 1); });
-            nextBtn.addEventListener("click", function () { goTo(current + 1); });
-            clearBtn.addEventListener("click", clearSearch);
-
-            listEl.addEventListener("click", function (event) {
-                var btn = event.target.closest("button[data-index]");
-                if (!btn) { return; }
-
-                goTo(parseInt(btn.getAttribute("data-index"), 10));
-
-                /* on phones, close the list so the result is visible */
-                if (window.matchMedia("(max-width: 959px)").matches) {
-                    hidePanel();
-                }
-            });
-
-            /* opening the menu hides the results list */
-            menu.addEventListener("toggle", function () {
-                if (menu.open) { hidePanel(); }
-            });
-
-            /* clicking elsewhere hides the list (highlights stay) */
-            document.addEventListener("click", function (event) {
-                if (!panel.contains(event.target) && !form.contains(event.target)) {
-                    hidePanel();
-                }
-            });
-
-            /* Escape closes the menu and clears the search */
-            document.addEventListener("keydown", function (event) {
-                if (event.key === "Escape") {
-                    menu.removeAttribute("open");
-                    if (lastQuery || !panel.hidden) { clearSearch(); }
-                }
-            });
-
-            updateButtons();
-        })();
-    </script>
-
+    <footer>Web Programming &bull; Course Submissions</footer>
 </body>
 </html>
