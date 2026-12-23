@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Programming Submissions</title>
+    <title>Web Programming | Lab Activities</title>
+
     <style>
         :root {
             --blue-dark: #0b2a5b;
@@ -16,136 +18,419 @@
             --white: #ffffff;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
-            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-            color: var(--ink);
+            font-family: "Segoe UI", system-ui, sans-serif;
             background: var(--blue-light);
+            color: var(--ink);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
+
+        /* HEADER */
 
         header {
-            background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+            background: var(--blue-dark);
             color: var(--white);
-            text-align: center;
-            padding: 3.5rem 1.5rem 4rem;
-            border-bottom: 8px solid var(--yellow);
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid var(--orange);
+        }
+
+        .logo {
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--yellow);
+        }
+
+        .header-label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #cbdaf7;
+            text-transform: uppercase;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: var(--blue-dark);
+            color: var(--white);
+            padding: 65px 7% 85px;
             position: relative;
+            overflow: hidden;
         }
 
-        header::after {
-            content: "";
-            position: absolute;
-            left: 0; right: 0; bottom: -8px;
-            height: 8px;
-            background: linear-gradient(90deg, var(--orange) 0 33%, var(--yellow) 33% 66%, var(--orange) 66% 100%);
+        .hero-content {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
         }
 
-        header h1 {
-            font-size: clamp(2rem, 6vw, 3.25rem);
-            letter-spacing: 0.02em;
+        .hero-text {
+            max-width: 650px;
         }
 
-        header h2 {
+        .eyebrow {
             display: inline-block;
-            margin-top: 0.75rem;
-            padding: 0.3rem 1.2rem;
             background: var(--orange);
             color: var(--white);
-            font-size: 1.1rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            border-radius: 999px;
+            padding: 7px 15px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
         }
 
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            line-height: 1;
+            letter-spacing: -3px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--yellow);
+        }
+
+        .hero p {
+            color: #d4e2ff;
+            font-size: 1rem;
+        }
+
+        .hero-number {
+            font-size: clamp(6rem, 15vw, 12rem);
+            font-weight: 900;
+            color: rgba(255,255,255,0.07);
+            line-height: 1;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 25px solid var(--blue);
+            border-radius: 50%;
+            right: -65px;
+            bottom: -90px;
+        }
+
+        /* MAIN */
+
         main {
-            flex: 1;
-            width: 100%;
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 2.5rem 1.25rem 3rem;
+            max-width: 1100px;
+            margin: -30px auto 0;
+            padding: 0 25px 70px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .section-heading h2 {
+            color: var(--blue-dark);
+            font-size: 1.7rem;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* LAB CARDS */
+
+        .week-grid {
             display: grid;
-            gap: 1rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
         }
 
         .week {
             display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1.1rem 1.4rem;
+            flex-direction: column;
+            min-height: 210px;
+            padding: 23px;
             background: var(--white);
-            color: var(--blue-dark);
             text-decoration: none;
-            font-size: 1.2rem;
-            font-weight: 600;
-            border-left: 8px solid var(--orange);
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(11, 42, 91, 0.12);
-            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-        }
-
-        .week .num {
-            flex: none;
-            width: 2.6rem;
-            height: 2.6rem;
-            display: grid;
-            place-items: center;
-            background: var(--yellow);
             color: var(--blue-dark);
-            border-radius: 50%;
-            font-weight: 800;
+            border-radius: 5px;
+            border-bottom: 5px solid var(--orange);
+            box-shadow: 0 5px 18px rgba(11,42,91,0.07);
+            transition: 0.25s ease;
         }
 
-        .week .arrow {
-            margin-left: auto;
-            color: var(--orange);
-            font-size: 1.4rem;
-            transition: transform 0.15s ease;
+        .week:nth-child(even) {
+            border-bottom-color: var(--yellow);
         }
 
         .week:hover,
         .week:focus-visible {
-            transform: translateY(-3px);
             background: var(--blue);
             color: var(--white);
-            border-left-color: var(--yellow);
-            box-shadow: 0 8px 18px rgba(29, 78, 216, 0.3);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(11,42,91,0.2);
             outline: none;
         }
 
-        .week:hover .arrow,
-        .week:focus-visible .arrow {
-            transform: translateX(4px);
+        .week-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .week-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--orange-dark);
+        }
+
+        .week:hover .week-label,
+        .week:focus-visible .week-label {
             color: var(--yellow);
         }
+
+        .week-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--blue-light);
+            line-height: 1;
+        }
+
+        .week h3 {
+            font-size: 1.5rem;
+            margin-top: auto;
+            margin-bottom: 8px;
+        }
+
+        .week-description {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+
+        .week:hover .week-description,
+        .week:focus-visible .week-description {
+            color: #dbeafe;
+        }
+
+        .week-arrow {
+            align-self: flex-end;
+            margin-top: -25px;
+            font-size: 1.5rem;
+            color: var(--orange);
+            transition: 0.25s ease;
+        }
+
+        .week:hover .week-arrow,
+        .week:focus-visible .week-arrow {
+            color: var(--yellow);
+            transform: translateX(5px);
+        }
+
+        /* FOOTER */
 
         footer {
-            text-align: center;
-            padding: 1rem;
             background: var(--blue-dark);
-            color: var(--yellow);
-            font-size: 0.9rem;
+            color: var(--white);
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.8rem;
         }
+
+        footer span {
+            color: var(--yellow);
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 750px) {
+            .hero-number {
+                font-size: 6rem;
+            }
+
+            .week-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .header-label {
+                font-size: 0.6rem;
+                text-align: right;
+            }
+
+            .hero {
+                padding: 55px 6% 75px;
+            }
+
+            .hero-number {
+                display: none;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            main {
+                padding-left: 17px;
+                padding-right: 17px;
+            }
+
+            .section-heading {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .week-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .week {
+                min-height: 175px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
     </style>
 </head>
+
 <body>
+
     <header>
-        <h1>Web Programming</h1>
-        <h2>Submissions</h2>
+        <div class="logo">WEB<span>PROG.</span></div>
+        <div class="header-label">COURSE PORTFOLIO</div>
     </header>
 
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-text">
+
+                <div class="eyebrow">LAB ACTIVITIES</div>
+
+                <h1>
+                    Web<br>
+                    Programming<span>.</span>
+                </h1>
+
+                <p>Weekly Laboratory Activities and Submissions</p>
+
+            </div>
+
+            <div class="hero-number">18</div>
+
+        </div>
+
+        <div class="hero-decoration"></div>
+
+    </section>
+
     <main>
-        <a class="week" href="Week 1/week1.html"><span class="num">1</span> Week 1 <span class="arrow">&rarr;</span></a>
-        <a class="week" href="Week 2/week2.html"><span class="num">2</span> Week 2 <span class="arrow">&rarr;</span></a>
-        <a class="week" href="Week 3/week3.html"><span class="num">3</span> Week 3 <span class="arrow">&rarr;</span></a>
-        <a class="week" href="Week 4/week4.html"><span class="num">4</span> Week 4 <span class="arrow">&rarr;</span></a>
-        <a class="week" href="Week 5/week5.html"><span class="num">5</span> Week 5 <span class="arrow">&rarr;</span></a>
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Lab Activities</h2>
+                <p>Select a week to view its activity.</p>
+            </div>
+
+            <p>01 — 05</p>
+
+        </div>
+
+        <div class="week-grid">
+
+            <a class="week" href="Week 1/week1.html">
+                <div class="week-top">
+                    <span class="week-label">LAB 01</span>
+                    <span class="week-number">01</span>
+                </div>
+                <h3>Week 1</h3>
+                <p class="week-description">Laboratory Activity 1</p>
+                <span class="week-arrow">&rarr;</span>
+            </a>
+
+            <a class="week" href="Week 2/week2.html">
+                <div class="week-top">
+                    <span class="week-label">LAB 02</span>
+                    <span class="week-number">02</span>
+                </div>
+                <h3>Week 2</h3>
+                <p class="week-description">Laboratory Activity 2</p>
+                <span class="week-arrow">&rarr;</span>
+            </a>
+
+            <a class="week" href="Week 3/week3.html">
+                <div class="week-top">
+                    <span class="week-label">LAB 03</span>
+                    <span class="week-number">03</span>
+                </div>
+                <h3>Week 3</h3>
+                <p class="week-description">Laboratory Activity 3</p>
+                <span class="week-arrow">&rarr;</span>
+            </a>
+
+            <a class="week" href="Week 4/week4.html">
+                <div class="week-top">
+                    <span class="week-label">LAB 04</span>
+                    <span class="week-number">04</span>
+                </div>
+                <h3>Week 4</h3>
+                <p class="week-description">Laboratory Activity 4</p>
+                <span class="week-arrow">&rarr;</span>
+            </a>
+
+            <a class="week" href="Week 5/week5.html">
+                <div class="week-top">
+                    <span class="week-label">LAB 05</span>
+                    <span class="week-number">05</span>
+                </div>
+                <h3>Week 5</h3>
+                <p class="week-description">Laboratory Activity 5</p>
+                <span class="week-arrow">&rarr;</span>
+            </a>
+
+        </div>
+
     </main>
 
-    <footer>Web Programming &bull; Course Submissions</footer>
+    <footer>
+        <p>WEB PROGRAMMING <span>•</span> LAB ACTIVITIES</p>
+        <p>2026</p>
+    </footer>
+
 </body>
 </html>

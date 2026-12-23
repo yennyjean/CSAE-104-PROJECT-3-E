@@ -4,3 +4,4 @@ export const notices = [
   { id: 3, title: "Programming contest", message: "Sign up at the CCS office by Monday." },
   { id: 4, title: "Wi-Fi maintenance", message: "The campus network is down Sunday morning." },
 ];
+

@@ -1937,3 +1937,5 @@ footer {
     }
 
 }
+.posts-status.is-error { color: #C62828; }
+[data-theme="dark"] .posts-status.is-error { color: #FF8A80; }

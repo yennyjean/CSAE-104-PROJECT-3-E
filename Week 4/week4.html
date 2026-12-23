@@ -25,6 +25,136 @@
     <noscript><style>#splash { display: none; }</style></noscript>
 
     <link rel="stylesheet" href="styles.css">
+
+    <!-- LOG IN / REGISTER POP-UP STYLES -->
+    <style>
+        .auth-dialog {
+            width: min(26rem, 92vw);
+            max-height: 92vh;
+            margin: auto;
+            padding: 0;
+            overflow-y: auto;
+            background: var(--surface);
+            color: var(--text);
+            border: none;
+            border-top: 5px solid var(--orange);
+            box-shadow: 0 20px 50px #0007;
+        }
+
+        .auth-dialog[open] { animation: auth-in 0.25s ease; }
+
+        .auth-dialog::backdrop {
+            background: rgba(10, 20, 36, 0.55);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+        }
+
+        html:has(dialog[open]) { overflow: hidden; }
+
+        @keyframes auth-in {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        .auth-dialog form {
+            position: relative;
+            display: grid;
+            gap: 14px;
+            padding: 28px 24px 22px;
+        }
+
+        .auth-dialog small {
+            color: var(--orange);
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .auth-dialog h2 {
+            margin-top: -8px;
+            font-family: Georgia, serif;
+            font-size: 26px;
+            line-height: 1.15;
+            color: var(--heading);
+        }
+
+        .auth-dialog label {
+            display: grid;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--heading);
+        }
+
+        .auth-dialog input {
+            padding: 10px;
+            background: var(--input-bg);
+            color: var(--input-text);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            font-weight: normal;
+        }
+
+        .auth-close {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .auth-close:hover { color: var(--orange); }
+
+        .auth-message {
+            min-height: 1.4em;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .auth-message.error { color: #C62828; }
+        .auth-message.ok    { color: #1B7F3B; }
+        [data-theme="dark"] .auth-message.error { color: #FF8A80; }
+        [data-theme="dark"] .auth-message.ok    { color: #6FD08C; }
+
+        .auth-submit {
+            padding: 11px 16px;
+            background: var(--yellow);
+            color: var(--navy);
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .auth-submit:hover { background: var(--orange); color: white; }
+
+        .auth-switch { font-size: 12px; }
+
+        .auth-switch a { color: var(--accent); font-weight: bold; }
+        .auth-switch a:hover { color: var(--orange); }
+
+        .banner-hello {
+            max-width: 9rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .auth-dialog[open] { animation: none; }
+        }
+    </style>
 </head>
 
 <body>
@@ -132,8 +262,8 @@
                     </form>
 
                     <div class="banner-account">
-                        <a href="js-practice/login.html" class="banner-login">LOG IN</a>
-                        <a href="js-practice/register.html" class="banner-register">REGISTER</a>
+                        <a href="#" class="banner-login" data-auth="login">LOG IN</a>
+                        <a href="#" class="banner-register" data-auth="register">REGISTER</a>
                     </div>
 
                 </div>
@@ -846,6 +976,48 @@
 
     </footer>
 
+    <!-- LOG IN POP-UP -->
+    <dialog id="login-dialog" class="auth-dialog" aria-labelledby="login-title">
+        <form id="login-form" novalidate>
+            <button type="button" class="auth-close" data-auth-close aria-label="Close">&times;</button>
+            <small>WELCOME BACK</small>
+            <h2 id="login-title">LOG IN</h2>
+            <label>Email
+                <input name="email" type="email" autocomplete="email">
+            </label>
+            <label>Password
+                <input name="password" type="password" autocomplete="current-password">
+            </label>
+            <p class="auth-message" role="alert"></p>
+            <button type="submit" class="auth-submit">LOG IN</button>
+            <p class="auth-switch">New here? <a href="#" data-auth="register">Register</a></p>
+        </form>
+    </dialog>
+
+    <!-- REGISTER POP-UP -->
+    <dialog id="register-dialog" class="auth-dialog" aria-labelledby="register-title">
+        <form id="register-form" novalidate>
+            <button type="button" class="auth-close" data-auth-close aria-label="Close">&times;</button>
+            <small>JOIN THE COMMUNITY</small>
+            <h2 id="register-title">REGISTER</h2>
+            <label>Name
+                <input name="name" autocomplete="name">
+            </label>
+            <label>Email
+                <input name="email" type="email" autocomplete="email">
+            </label>
+            <label>Password
+                <input name="password" type="password" autocomplete="new-password">
+            </label>
+            <label>Confirm password
+                <input name="confirm" type="password" autocomplete="new-password">
+            </label>
+            <p class="auth-message" role="alert"></p>
+            <button type="submit" class="auth-submit">CREATE ACCOUNT</button>
+            <p class="auth-switch">Already registered? <a href="#" data-auth="login">Log in</a></p>
+        </form>
+    </dialog>
+
     <script>
         (function () {
             "use strict";
@@ -1250,6 +1422,242 @@
             });
 
             updateButtons();
+        })();
+    </script>
+
+    <!-- LOG IN / REGISTER (pop-ups, accounts saved in localStorage) -->
+    <script>
+        (function () {
+            "use strict";
+
+            var USERS_KEY = "users";   // all accounts (localStorage)
+            var SESSION_KEY = "user";  // who is logged in (sessionStorage)
+
+            var accountBox = document.querySelector(".banner-account");
+            var loginDialog = document.getElementById("login-dialog");
+            var registerDialog = document.getElementById("register-dialog");
+            var loginForm = document.getElementById("login-form");
+            var registerForm = document.getElementById("register-form");
+
+            if (!accountBox || !loginDialog || !registerDialog || !loginForm || !registerForm) { return; }
+            if (typeof loginDialog.showModal !== "function") { return; }
+
+            var guestMarkup = accountBox.innerHTML;
+
+            /* ---------- storage ---------- */
+
+            function loadUsers() {
+                try {
+                    var users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+                    return Array.isArray(users) ? users : [];
+                } catch (e) { return []; }
+            }
+
+            function saveUsers(users) {
+                try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); return true; }
+                catch (e) { return false; }
+            }
+
+            function getSession() {
+                try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); }
+                catch (e) { return null; }
+            }
+
+            function setSession(user) {
+                try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(user)); return true; }
+                catch (e) { return false; }
+            }
+
+            function clearSession() {
+                try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+            }
+
+            /* ---------- password hashing (plain password is never stored) ---------- */
+
+            function canHash() {
+                return !!(window.crypto && window.crypto.subtle && window.crypto.getRandomValues);
+            }
+
+            function toHex(bytes) {
+                return Array.prototype.map.call(bytes, function (b) {
+                    return b.toString(16).padStart(2, "0");
+                }).join("");
+            }
+
+            function makeSalt() {
+                var bytes = new Uint8Array(16);
+                window.crypto.getRandomValues(bytes);
+                return toHex(bytes);
+            }
+
+            async function hashPassword(password, salt) {
+                var data = new TextEncoder().encode(salt + ":" + password);
+                var digest = await window.crypto.subtle.digest("SHA-256", data);
+                return toHex(new Uint8Array(digest));
+            }
+
+            /* ---------- pop-ups ---------- */
+
+            function setMessage(formEl, text, type) {
+                var el = formEl.querySelector(".auth-message");
+                el.className = "auth-message" + (type ? " " + type : "");
+                el.textContent = text;
+            }
+
+            function openDialog(dialog) {
+                if (!dialog.open) { dialog.showModal(); }
+                var first = dialog.querySelector("input");
+                if (first) { first.focus(); }
+            }
+
+            function openLogin(email, notice) {
+                if (registerDialog.open) { registerDialog.close(); }
+                loginForm.reset();
+                setMessage(loginForm, notice || "", notice ? "ok" : "");
+                if (email) { loginForm.elements.email.value = email; }
+                openDialog(loginDialog);
+                if (email) { loginForm.elements.password.focus(); }
+            }
+
+            function openRegister() {
+                if (loginDialog.open) { loginDialog.close(); }
+                registerForm.reset();
+                setMessage(registerForm, "", "");
+                openDialog(registerDialog);
+            }
+
+            // Clicking the blurred background closes the pop-up.
+            [loginDialog, registerDialog].forEach(function (dialog) {
+                dialog.addEventListener("click", function (event) {
+                    if (event.target === dialog) { dialog.close(); }
+                });
+            });
+
+            /* ---------- header: guest buttons or greeting + log out ---------- */
+
+            function renderAccount() {
+                var user = getSession();
+
+                if (user && user.name) {
+                    var hello = document.createElement("span");
+                    hello.className = "banner-hello";
+                    hello.textContent = "Hello, " + user.name;
+
+                    var out = document.createElement("a");
+                    out.href = "#";
+                    out.className = "banner-login";
+                    out.setAttribute("data-auth", "logout");
+                    out.textContent = "LOG OUT";
+
+                    accountBox.textContent = "";
+                    accountBox.append(hello, out);
+                } else {
+                    accountBox.innerHTML = guestMarkup;
+                }
+            }
+
+            document.addEventListener("click", function (event) {
+                var closeBtn = event.target.closest("[data-auth-close]");
+                if (closeBtn) {
+                    closeBtn.closest("dialog").close();
+                    return;
+                }
+
+                var trigger = event.target.closest("[data-auth]");
+                if (!trigger) { return; }
+
+                event.preventDefault();
+                var action = trigger.getAttribute("data-auth");
+
+                if (action === "login") { openLogin(); }
+                else if (action === "register") { openRegister(); }
+                else if (action === "logout") {
+                    clearSession();
+                    renderAccount();
+                }
+            });
+
+            /* ---------- REGISTER ---------- */
+
+            function validate(data) {
+                if (data.name.trim() === "") { return "Enter your name."; }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) { return "Enter a valid email address."; }
+                if (data.password.length < 8) { return "The password needs at least 8 characters."; }
+                if (data.password !== data.confirm) { return "The two passwords do not match."; }
+                return null;
+            }
+
+            registerForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
+                setMessage(registerForm, "", "");
+
+                var data = Object.fromEntries(new FormData(registerForm));
+                var problem = validate(data);
+                if (problem) { setMessage(registerForm, problem, "error"); return; }
+
+                if (!canHash()) {
+                    setMessage(registerForm, "Accounts need https or localhost. Open the site through a local server.", "error");
+                    return;
+                }
+
+                var email = data.email.trim().toLowerCase();
+                var users = loadUsers();
+                if (users.some(function (u) { return u.email === email; })) {
+                    setMessage(registerForm, "That email is already registered.", "error");
+                    return;
+                }
+
+                var salt = makeSalt();
+                var hash = await hashPassword(data.password, salt);
+                users.push({ name: data.name.trim(), email: email, salt: salt, hash: hash });
+
+                if (!saveUsers(users)) {
+                    setMessage(registerForm, "Could not save your account in this browser.", "error");
+                    return;
+                }
+
+                openLogin(email, "Account created. Please log in.");
+            });
+
+            /* ---------- LOG IN ---------- */
+
+            loginForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
+                setMessage(loginForm, "", "");
+
+                var email = loginForm.elements.email.value.trim().toLowerCase();
+                var password = loginForm.elements.password.value;
+                var user = loadUsers().find(function (u) { return u.email === email; });
+                var ok = false;
+
+                if (user) {
+                    if (user.hash && user.salt) {
+                        if (!canHash()) {
+                            setMessage(loginForm, "Log in needs https or localhost. Open the site through a local server.", "error");
+                            return;
+                        }
+                        ok = (await hashPassword(password, user.salt)) === user.hash;
+                    } else {
+                        // Accounts made on the lab's register page store no password.
+                        ok = password.length >= 8;
+                    }
+                }
+
+                if (!ok) {
+                    setMessage(loginForm, "The email or password is not right.", "error");
+                    return;
+                }
+
+                if (!setSession({ name: user.name, email: user.email })) {
+                    setMessage(loginForm, "Could not start your session in this browser.", "error");
+                    return;
+                }
+
+                loginDialog.close();
+                renderAccount();
+            });
+
+            renderAccount();
         })();
     </script>
 

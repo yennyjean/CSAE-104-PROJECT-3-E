@@ -1,73 +1,30 @@
-* { box-sizing: border-box; }
-
-:root {
-    --navy: #102F5B;
-    --blue: #1769AA;
-    --sky: #4A9DE0;
-    --orange: #F28C00;
-    --yellow: #FFC629;
-    --ink: #14233A;
-    --line: #D9E1EA;
-    --paper: #F3F6FA;
-}
-
-/* ===== BLUE GRADIENT BACKGROUND (splash, register, login, notices) ===== */
-
 body {
     font-family: system-ui, sans-serif;
     margin: 0;
     min-height: 100vh;
     display: grid;
     place-items: center;
-    padding: 1rem;
-    background: linear-gradient(135deg, #0B2345 0%, #102F5B 35%, #1769AA 70%, #287FC1 100%);
-    background-attachment: fixed;
-    color: var(--ink);
+    background: #f2f6f4;
+    color: #14231f;
 }
-
-/* ===== CARD ===== */
 
 main {
     width: min(26rem, 92vw);
     padding: 2rem;
     background: #fff;
-    border-top: 5px solid var(--orange);
     border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
     text-align: center;
 }
 
-main h1 {
-    margin-top: 0;
-    color: var(--navy);
-}
-
-main a {
-    color: var(--blue);
-    font-weight: 600;
-}
-
-/* ===== SPLASH PAGE ===== */
-
 .splash main {
     background: transparent;
-    border-top: none;
     box-shadow: none;
-    color: #fff;
-}
-
-.splash main h1 {
-    color: #fff;
-    font-size: clamp(1.8rem, 6vw, 2.6rem);
-}
-
-.splash main p {
-    color: #DCE6F2;
 }
 
 .bar {
     height: 8px;
-    background: rgba(255, 255, 255, 0.25);
+    background: #dbe7e1;
     border-radius: 4px;
     overflow: hidden;
 }
@@ -76,50 +33,33 @@ main a {
     display: block;
     height: 100%;
     width: 0;
-    background: linear-gradient(90deg, var(--orange), var(--yellow));
+    background: #1f7a5c;
     animation: fill 2s linear forwards;
 }
 
 @keyframes fill {
-    to { width: 100%; }
+    to {
+        width: 100%;
+    }
 }
-
-/* ===== BUTTONS ===== */
 
 .btn {
     display: inline-block;
     padding: 0.6rem 1.2rem;
     margin: 0.3rem;
     border-radius: 8px;
-    border: 2px solid var(--yellow);
-    background: var(--yellow);
-    color: var(--navy);
+    border: 2px solid #1f7a5c;
+    background: #1f7a5c;
+    color: #fff;
     text-decoration: none;
     font-size: 1rem;
-    font-weight: 700;
     cursor: pointer;
-    transition: 0.25s;
-}
-
-.btn:hover {
-    background: var(--orange);
-    border-color: var(--orange);
-    color: #fff;
 }
 
 .btn.alt {
     background: transparent;
-    border-color: #fff;
-    color: #fff;
+    color: #1f7a5c;
 }
-
-.btn.alt:hover {
-    background: #fff;
-    border-color: #fff;
-    color: var(--navy);
-}
-
-/* ===== FORMS ===== */
 
 form {
     text-align: left;
@@ -131,75 +71,23 @@ label {
     display: grid;
     gap: 0.25rem;
     font-weight: 600;
-    color: var(--navy);
 }
 
 input {
     padding: 0.55rem;
     font-size: 1rem;
-    border: 1px solid #9FB3C8;
+    border: 1px solid #9fb3aa;
     border-radius: 6px;
 }
 
-input:focus {
-    outline: 2px solid var(--sky);
-    border-color: var(--blue);
-}
-
-.error { color: #B8453A; min-height: 1.2em; margin: 0; }
-.ok    { color: #1F7A5C; min-height: 1.2em; margin: 0; }
-
-/* ===== NOTICES PAGE (js-practice/index.html) ===== */
-
-.board {
-    place-items: start center;
-    padding: 2rem 1rem;
-}
-
-.board main {
-    width: min(42rem, 94vw);
-    text-align: left;
-}
-
-.userbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin: 0 0 1rem;
-    color: var(--blue);
-    font-weight: 700;
-}
-
-.userbar .btn {
+.error {
+    color: #b8453a;
+    min-height: 1.2em;
     margin: 0;
-    padding: 0.35rem 0.9rem;
-    font-size: 0.9rem;
 }
 
-#search {
-    width: 100%;
-    margin-bottom: 1rem;
-}
-
-#list {
-    list-style: none;
+.ok {
+    color: #1f7a5c;
+    min-height: 1.2em;
     margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.7rem;
-}
-
-#list li {
-    padding: 0.8rem 1rem;
-    background: var(--paper);
-    border-left: 4px solid var(--orange);
-    border-radius: 6px;
-    line-height: 1.5;
-}
-
-#list .none {
-    border-left-color: var(--line);
-    color: #687789;
 }

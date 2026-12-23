@@ -1,27 +1,46 @@
 const form = document.querySelector("#login");
 const message = document.querySelector("#message");
 
+function showMessage(text, type) {
+  message.className = type; // "error" or "ok"
+  message.textContent = text;
+}
+
+function loadUsers() {
+  try {
+    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    return Array.isArray(users) ? users : [];
+  } catch (err) {
+    return [];
+  }
+}
+
 // The register page sends people here with ?registered=1
 if (new URLSearchParams(location.search).get("registered")) {
-  message.className = "ok";
-  message.textContent = "Account created. Please log in.";
+  showMessage("Account created. Please log in.", "ok");
 }
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
+  message.textContent = "";
+
   const email = form.elements.email.value.trim().toLowerCase();
   const password = form.elements.password.value;
 
-  const users = JSON.parse(localStorage.getItem("users") || "[]");
-  const user = users.find((u) => u.email === email);
+  const user = loadUsers().find((u) => u.email === email);
 
   // Practice only: a real server checks the password against a hash (Week 16).
   if (!user || password.length < 8) {
-    message.className = "error";
-    message.textContent = "The email or password is not right.";
+    showMessage("The email or password is not right.", "error");
     return;
   }
 
-  sessionStorage.setItem("user", JSON.stringify(user)); // forgotten when the tab closes
+  try {
+    sessionStorage.setItem("user", JSON.stringify(user)); // forgotten when the tab closes
+  } catch (err) {
+    showMessage("Could not start your session in this browser.", "error");
+    return;
+  }
+
   location.href = "index.html";
 });

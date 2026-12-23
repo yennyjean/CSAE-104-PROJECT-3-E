@@ -3,19 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>JS Practice</title>
-    <link rel="stylesheet" href="auth.css" />
+    <title>Posts</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 16px; }
+      #search { width: 100%; max-width: 360px; padding: 8px; }
+      #status { min-height: 1.4em; font-weight: bold; }
+      #status.is-error { color: #b00020; }
+      #posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+      .post-card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
+      .post-card h3 { text-transform: capitalize; margin-top: 0; }
+    </style>
   </head>
-  <body class="board">
-    <main>
-      <h1>Campus Notices</h1>
-      <p class="userbar">
-        <span id="welcome"></span>
-        <button id="logout" type="button" class="btn">Log out</button>
-      </p>
-      <input id="search" placeholder="Search notices..." />
-      <ul id="list"></ul>
-    </main>
-    <script type="module" src="main.js"></script>
+  <body>
+    <h1>Posts</h1>
+    <input id="search" placeholder="Search by title..." />
+    <button id="reload" type="button">Reload</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="posts"></div>
+    <script src="app.js"></script>
   </body>
 </html>
